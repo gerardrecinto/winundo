@@ -35,6 +35,15 @@ jobs:
         run: |
           Import-Module ./WinUndo/WinUndo.psd1
           Test-WinUndoTweak | Format-Table -AutoSize
+      - name: Demo
+        if: matrix.shell == 'pwsh'
+        run: |
+          Import-Module ./WinUndo/WinUndo.psd1
+          Invoke-WinUndoTweak -Id show-file-extensions -WhatIf
+          Invoke-WinUndoTweak -Id show-file-extensions | Format-List
+          Test-WinUndoTweak -Id show-file-extensions | Format-Table -AutoSize
+          Undo-WinUndoTweak | Format-List
+          Test-WinUndoTweak -Id show-file-extensions | Format-Table -AutoSize
 
   portable:
     name: Unit tests (${{ matrix.os }})
