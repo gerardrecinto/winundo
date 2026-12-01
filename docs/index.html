@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WinUndo: Windows tweaks you can read, preview, and undo</title>
+<meta name="description" content="Every tweak is a small data file. Nothing changes until you ask. Every change is journaled and reversible.">
+<style>
+  :root { --bg:#0b0f14; --panel:#121923; --line:#1f2a38; --text:#e6edf3; --mute:#8b9bb0; --accent:#4cc2ff; --ok:#3fb950; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .wrap { max-width:920px; margin:0 auto; padding:0 24px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:20px 0; }
+  nav b { letter-spacing:.2px; }
+  nav a { margin-left:20px; color:var(--mute); }
+  .hero { padding:56px 0 32px; }
+  h1 { font-size:clamp(34px,6vw,56px); line-height:1.1; margin:0 0 16px; }
+  h1 span { color:var(--accent); }
+  .lead { color:var(--mute); font-size:20px; max-width:640px; }
+  .cta { margin:28px 0 8px; display:flex; gap:12px; flex-wrap:wrap; }
+  .btn { padding:11px 18px; border-radius:8px; border:1px solid var(--line); color:var(--text); font-weight:600; }
+  .btn.primary { background:var(--accent); color:#04121c; border-color:var(--accent); }
+  .btn:hover { text-decoration:none; filter:brightness(1.1); }
+  pre { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px 20px; overflow-x:auto; font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; margin:0; }
+  .term { margin:28px 0 8px; }
+  .bar { display:flex; gap:6px; padding:10px 14px; background:#0f151d; border:1px solid var(--line); border-bottom:0; border-radius:10px 10px 0 0; }
+  .bar i { width:11px; height:11px; border-radius:50%; background:#2a3646; display:block; }
+  .term pre { border-radius:0 0 10px 10px; }
+  .c { color:var(--mute); } .g { color:var(--ok); } .b { color:var(--accent); }
+  .note { color:var(--mute); font-size:14px; margin:8px 0 0; }
+  h2 { font-size:28px; margin:56px 0 16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px; }
+  .card h3 { margin:0 0 6px; font-size:18px; }
+  .card p { margin:0; color:var(--mute); }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); }
+  th { color:var(--mute); font-weight:600; }
+  code { background:var(--panel); border:1px solid var(--line); padding:1px 6px; border-radius:5px; font-size:.92em; }
+  footer { margin:72px 0 40px; color:var(--mute); font-size:14px; border-top:1px solid var(--line); padding-top:20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <b>WinUndo</b>
+    <div><a href="https://github.com/gerardrecinto/winundo">GitHub</a><a href="https://github.com/gerardrecinto/winundo/blob/main/CONTRIBUTING.md">Add a tweak</a></div>
+  </nav>
+
+  <section class="hero">
+    <h1>Windows tweaks you can <span>read</span>, preview, and <span>undo</span>.</h1>
+    <p class="lead">Most tweak scripts ask you to trust thousands of lines of code. In WinUndo every tweak is a small data file, nothing changes until you ask, and every change can be put back.</p>
+    <div class="cta">
+      <a class="btn primary" href="#try">Try it</a>
+      <a class="btn" href="https://github.com/gerardrecinto/winundo">View on GitHub</a>
+    </div>
+
+    <div class="term">
+      <div class="bar"><i></i><i></i><i></i></div>
+<pre><span class="c"># preview first, nothing is written</span>
+<span class="b">PS&gt;</span> Invoke-WinUndoTweak -Id show-file-extensions -WhatIf
+<span class="c">What if: Performing the operation "Apply" on target "show-file-extensions: Show file extensions".</span>
+
+<span class="c"># apply, then change your mind</span>
+<span class="b">PS&gt;</span> Invoke-WinUndoTweak -Id show-file-extensions
+<span class="b">PS&gt;</span> Undo-WinUndoTweak
+<span class="g">Restored 1 entry from the last journal.</span></pre>
+    </div>
+    <p class="note">The first command shows PowerShell's standard <code>-WhatIf</code> message. The last line is the shape of the undo result.</p>
+  </section>
+
+  <h2>Why people can trust it</h2>
+  <div class="grid">
+    <div class="card"><h3>Data, not code</h3><p>A tweak is a <code>.psd1</code> file of registry values. It is loaded with <code>Import-PowerShellDataFile</code>, which cannot run code.</p></div>
+    <div class="card"><h3>Preview by default</h3><p>Every command supports <code>-WhatIf</code>. The audit command is read-only.</p></div>
+    <div class="card"><h3>Undo that is tested</h3><p>Before a write, the old value, type, and any missing parent keys are journaled. CI applies then undoes every tweak on a real Windows registry and checks it ends up identical.</p></div>
+  </div>
+
+  <h2 id="try">Try it</h2>
+  <pre>git clone https://github.com/gerardrecinto/winundo
+cd winundo
+Import-Module ./WinUndo/WinUndo.psd1
+
+Test-WinUndoTweak | Format-Table</pre>
+  <p class="note">Windows PowerShell 5.1 or PowerShell 7. The shipped tweaks change only the current user's settings, so no admin is needed.</p>
+
+  <h2>Real audit output</h2>
+  <div class="term">
+    <div class="bar"><i></i><i></i><i></i></div>
+<pre>Id                          Category      Name                                 Risk State
+--                          --------      ----                                 ---- -----
+classic-context-menu        Explorer      Classic right-click menu (Windows 11) Low  NotApplied
+disable-advertising-id      Privacy       Turn off the advertising ID           Low  NotApplied
+disable-start-suggestions   Start         Turn off Start menu suggestions       Low  NotApplied
+disable-sticky-keys-shortcut Accessibility Turn off the Sticky Keys shortcut    Low  NotApplied
+disable-tailored-experiences Privacy      Turn off tailored experiences         Low  NotApplied
+disable-tips-and-suggestions Privacy      Turn off tips and suggested content   Low  NotApplied
+disable-web-search-in-start Start         Turn off web results in Start search  Low  NotApplied
+open-explorer-to-this-pc    Explorer      Open Explorer to This PC              Low  NotApplied
+show-file-extensions        Explorer      Show file extensions                  Low  NotApplied
+show-hidden-files           Explorer      Show hidden files                     Low  NotApplied
+show-seconds-in-clock       Explorer      Show seconds in the taskbar clock     Low  NotApplied</pre>
+  </div>
+  <p class="note">Captured from the CI run on a fresh Windows runner, where nothing is applied yet.</p>
+
+  <h2>Add a tweak in one file</h2>
+  <pre>@{
+    Id       = 'show-file-extensions'
+    Name     = 'Show file extensions'
+    Category = 'Explorer'
+    Summary  = 'Show .exe, .pdf and other extensions in File Explorer.'
+    Why      = 'Hidden extensions make invoice.pdf.exe look like a PDF.'
+    Risk     = 'Low'
+    RestartExplorer = $true
+    Registry = @(
+        @{ Path = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'
+           Name = 'HideFileExt'; Type = 'DWord'; Value = 0 }
+    )
+}</pre>
+  <p class="note">Open a pull request. CI checks the schema and runs the apply and undo round trip on Windows. See <a href="https://github.com/gerardrecinto/winundo/blob/main/CONTRIBUTING.md">CONTRIBUTING</a>.</p>
+
+  <footer>MIT licensed. Made by <a href="https://github.com/gerardrecinto">Gerard Recinto</a>.</footer>
+</div>
+</body>
+</html>

@@ -1,6 +1,16 @@
+<div align="center">
+
 # WinUndo
 
-Windows tweaks you can read, preview, and undo.
+**Windows tweaks you can read, preview, and undo.**
+
+[![CI](https://github.com/gerardrecinto/winundo/actions/workflows/ci.yml/badge.svg)](https://github.com/gerardrecinto/winundo/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![PowerShell 5.1 and 7](https://img.shields.io/badge/PowerShell-5.1%20%7C%207-5391FE)
+
+[Website](https://gerardrecinto.github.io/winundo/) · [Try it](#try-it) · [Add a tweak](CONTRIBUTING.md)
+
+</div>
 
 Most Windows tweak scripts ask you to trust a few thousand lines of code. WinUndo is built the other way around:
 
