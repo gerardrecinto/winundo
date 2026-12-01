@@ -1,0 +1,20 @@
+name: Bug report
+description: Something did not apply or did not undo
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Windows build and PowerShell version
+      description: Output of $PSVersionTable.PSVersion and winver
+  - type: textarea
+    id: output
+    attributes:
+      label: Command and output
+      render: shell

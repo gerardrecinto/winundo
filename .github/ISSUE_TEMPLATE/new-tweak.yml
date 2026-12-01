@@ -1,0 +1,21 @@
+name: Suggest a tweak
+description: A setting you would like WinUndo to manage
+labels: [tweak]
+body:
+  - type: input
+    id: setting
+    attributes:
+      label: What does it change?
+    validations:
+      required: true
+  - type: textarea
+    id: registry
+    attributes:
+      label: Registry path, value name, type, and value
+      description: Or a link to where it is documented.
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: Windows build you checked it on
