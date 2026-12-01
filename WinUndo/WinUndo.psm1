@@ -273,8 +273,9 @@ function Undo-WinUndoTweak {
         }
     }
     if (-not $WhatIfPreference) {
-        Move-Item -LiteralPath $File -Destination ($File + '.undone') -Force
-        [pscustomobject]@{ Restored = $entries.Count; Journal = $File }
+        $used = $File + '.undone'
+        Move-Item -LiteralPath $File -Destination $used -Force
+        [pscustomobject]@{ Restored = $entries.Count; Journal = $used }
     }
 }
 

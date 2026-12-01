@@ -61,14 +61,18 @@
       <div class="bar"><i></i><i></i><i></i></div>
 <pre><span class="c"># preview first, nothing is written</span>
 <span class="b">PS&gt;</span> Invoke-WinUndoTweak -Id show-file-extensions -WhatIf
-<span class="c">What if: Performing the operation "Apply" on target "show-file-extensions: Show file extensions".</span>
+What if: Performing the operation "Apply" on target "show-file-extensions: Show file extensions".
 
-<span class="c"># apply, then change your mind</span>
-<span class="b">PS&gt;</span> Invoke-WinUndoTweak -Id show-file-extensions
-<span class="b">PS&gt;</span> Undo-WinUndoTweak
-<span class="g">Restored 1 entry from the last journal.</span></pre>
+<span class="c"># apply it</span>
+<span class="b">PS&gt;</span> Invoke-WinUndoTweak -Id show-file-extensions | Format-List
+Journal : C:\Users\you\AppData\Local\WinUndo\journal\20261201-115229-179.json
+Changed : {show-file-extensions}
+
+<span class="c"># change your mind</span>
+<span class="b">PS&gt;</span> Undo-WinUndoTweak | Format-List
+Restored : 1</pre>
     </div>
-    <p class="note">The first command shows PowerShell's standard <code>-WhatIf</code> message. The last line is the shape of the undo result.</p>
+    <p class="note">Real output from a Windows CI runner. The journal path is shortened to <code>you</code>.</p>
   </section>
 
   <h2>Why people can trust it</h2>
@@ -86,22 +90,22 @@ Import-Module ./WinUndo/WinUndo.psd1
 Test-WinUndoTweak | Format-Table</pre>
   <p class="note">Windows PowerShell 5.1 or PowerShell 7. The shipped tweaks change only the current user's settings, so no admin is needed.</p>
 
-  <h2>Real audit output</h2>
+  <h2>Audit what you have</h2>
   <div class="term">
     <div class="bar"><i></i><i></i><i></i></div>
-<pre>Id                          Category      Name                                 Risk State
---                          --------      ----                                 ---- -----
-classic-context-menu        Explorer      Classic right-click menu (Windows 11) Low  NotApplied
-disable-advertising-id      Privacy       Turn off the advertising ID           Low  NotApplied
-disable-start-suggestions   Start         Turn off Start menu suggestions       Low  NotApplied
-disable-sticky-keys-shortcut Accessibility Turn off the Sticky Keys shortcut    Low  NotApplied
-disable-tailored-experiences Privacy      Turn off tailored experiences         Low  NotApplied
-disable-tips-and-suggestions Privacy      Turn off tips and suggested content   Low  NotApplied
-disable-web-search-in-start Start         Turn off web results in Start search  Low  NotApplied
-open-explorer-to-this-pc    Explorer      Open Explorer to This PC              Low  NotApplied
-show-file-extensions        Explorer      Show file extensions                  Low  NotApplied
-show-hidden-files           Explorer      Show hidden files                     Low  NotApplied
-show-seconds-in-clock       Explorer      Show seconds in the taskbar clock     Low  NotApplied</pre>
+<pre>Id                           Category      Name                                  Risk State
+--                           --------      ----                                  ---- -----
+classic-context-menu         Explorer      Classic right-click menu (Windows 11) Low  NotApplied
+disable-advertising-id       Privacy       Turn off the advertising ID           Low  NotApplied
+disable-start-suggestions    Start         Turn off Start menu suggestions       Low  NotApplied
+disable-sticky-keys-shortcut Accessibility Turn off the Sticky Keys shortcut     Low  NotApplied
+disable-tailored-experiences Privacy       Turn off tailored experiences         Low  NotApplied
+disable-tips-and-suggestions Privacy       Turn off tips and suggested content   Low  NotApplied
+disable-web-search-in-start  Start         Turn off web results in Start search  Low  NotApplied
+open-explorer-to-this-pc     Explorer      Open Explorer to This PC              Low  NotApplied
+show-file-extensions         Explorer      Show file extensions                  Low  NotApplied
+show-hidden-files            Explorer      Show hidden files                     Low  NotApplied
+show-seconds-in-clock        Explorer      Show seconds in the taskbar clock     Low  NotApplied</pre>
   </div>
   <p class="note">Captured from the CI run on a fresh Windows runner, where nothing is applied yet.</p>
 
